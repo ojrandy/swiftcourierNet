@@ -230,8 +230,9 @@ export function legalDocs({ email, address }: LegalContact): LegalDoc[] {
         {
           heading: 'Cookies we use',
           body: [
-            `We use one essential cookie, ngf.sid. It keeps ${COMPANY_SHORT} staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.`,
-            'We do not use analytics or advertising cookies. If we add analytics, we will update this page and ask for your consent where the law requires it.'
+            `Our website sets one essential cookie of its own, ngf.sid. It keeps ${COMPANY_SHORT} staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.`,
+            'We do not use analytics or advertising cookies. If we add analytics, we will update this page and ask for your consent where the law requires it.',
+            ...(SMARTSUPP_KEY ? ['The live chat on our public pages is provided by Smartsupp, which stores its own cookies and similar data in your browser so that the chat works and your conversation carries over between pages and visits.'] : [])
           ]
         },
         {
