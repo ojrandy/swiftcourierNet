@@ -56,8 +56,6 @@ export interface PublicReview {
   verified: boolean;
   publishedAt: string;
   reply?: { body: string; at: string };
-  /** Design mockup only (src/data/reviewSamples.ts, development builds). Never set by the API. */
-  sample?: boolean;
 }
 
 /** What the admin console receives. */

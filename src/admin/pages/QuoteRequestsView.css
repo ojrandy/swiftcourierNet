@@ -299,14 +299,6 @@
   background: #f8fafc;
 }
 
-.quote-row-item.flagship-row {
-  background: #fafcff;
-}
-
-.quote-row-item.flagship-row:hover {
-  background: #f0f7ff;
-}
-
 .id-cell {
   display: flex;
   align-items: center;
@@ -316,16 +308,6 @@
 .quote-id-txt {
   color: var(--ngf-accent-500);
   font-weight: 700;
-}
-
-.flagship-pill {
-  font-size: 0.65rem;
-  font-weight: 800;
-  background: #dbeafe;
-  color: #1e40af;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  letter-spacing: 0.04em;
 }
 
 .parties-cell {

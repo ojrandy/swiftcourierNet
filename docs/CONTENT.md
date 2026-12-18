@@ -595,7 +595,7 @@ Tabs: **Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy ·
 - **Privacy Policy:** who we are ({{LEGAL_NAME}}, {{HQ_ADDRESS}}, {{EMAIL}}) · what we collect (sender/recipient details, shipment data, contact messages, basic analytics) · why (to carry shipments, customs, support, legal duties) · public tracking masks names and addresses · who we share with (carriers, agents, customs authorities, only as needed) · international transfers · how long we keep it · your rights (access, correction, deletion, objection) under applicable law, e.g. Nigeria's NDPA 2023, UK/EU GDPR · contact for privacy requests.
 - **Terms of Service:** acceptance · use of the website and tracking · accounts and quotes · payment and invoicing · limitation of liability · governing law: {{JURISDICTION}}.
 - **Shipping Terms:** booking and acceptance of goods · prohibited and restricted items · packaging responsibilities · dimensional weight (kg: L×W×H cm ÷ 5000 [confirm the divisor]) · surcharges (fuel, remote area, customs) · duties and taxes · delivery and proof of delivery · liability limits and declared value · claims (notification window, documents required) · return to sender.
-- **Cookie Policy:** essential cookies only (admin session). Add analytics disclosure if analytics are added.
+- **Cookie Policy:** essential cookies only (admin session), plus the live chat provider's cookies. Add analytics disclosure if analytics are added.
 - **Accessibility:** commitment to WCAG 2.2 AA · reduced-motion support · how to report a barrier ({{EMAIL}}).
 
 ### 13.1 Draft text (added 2026-09-29 with 3.11, **lawyer review required**)
@@ -668,8 +668,9 @@ The text below is rendered from `src/data/legalDocs.ts`; change both together. P
 
 **Cookie Policy**
 1. *Cookies we use.*
-   We use one essential cookie, ngf.sid. It keeps Swift Courier Network staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.
+   Our website sets one essential cookie of its own, ngf.sid. It keeps Swift Courier Network staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.
    We do not use analytics or advertising cookies. If we add analytics, we will update this page and ask for your consent where the law requires it.
+   The live chat on our public pages is provided by Smartsupp, which stores its own cookies and similar data in your browser so that the chat works and your conversation carries over between pages and visits. *(Shown only while live chat is on.)*
 2. *Choices saved in your browser.*
    Some pages remember a few choices in your browser's local storage. This data stays on your device and is not sent to us:
    - ngf_recent_tracking: tracking IDs you looked up recently, so you can open them again.
@@ -758,17 +759,5 @@ star markup: search engines don't show stars for reviews a business hosts about 
 - Stats: `Waiting for review` · `Published` · `Public average` · `Hidden / rejected`. Empty states: `No reviews yet` / `Nothing waiting for review` + `New reviews from the public Reviews page will appear here.`; `No reviews match` + `Try another filter or clear the search.` Reply editor label `Reply from {{COMPANY}}`, reject picker `Reason for rejecting` · `Choose a reason…`.
 - Note above the actions: `Reviews are published exactly as written. Reject a review only for the reasons listed, never for its rating.`
 
-### 14.7 Sample reviews: **design mockup only, delete before launch**
-These five are **invented** for the owner to approve the layout. They live in `src/data/reviewSamples.ts`, load **only in
-local development** (`npm run dev`), carry a visible `SAMPLE` tag, and are never written to the database or included
-in the production build. Delete the file when the page is approved (tracker R.7).
-
-| # | Stars | Name · country · service · lane | Title |
-|---|---|---|---|
-| 1 | 5 | Amara O. · Nigeria · Priority Express Courier · Lagos → Toronto | Signed contracts arrived before our deadline |
-| 2 | 5 | Daniel K. · Germany · Vehicle Shipping & Transport · Hamburg → Dubai | Our family car was handled with real care |
-| 3 | 4 | Priya S. · India · Scheduled Freight & Linehaul · Chennai → Rotterdam | Reliable monthly freight, one invoicing slip |
-| 4 | 5 | Sofia M. · Brazil · Secure Vault & High-Value · São Paulo → Zurich | Every hand-off recorded, exactly as promised |
-| 5 | 3 | James T. · United Kingdom · Priority Express Courier · London → Nairobi | Arrived safely, but customs paperwork caught me out |
-
-Full text in `src/data/reviewSamples.ts`. Samples 3 and 5 include a company reply to show that layout.
+### 14.7 Sample reviews
+Removed before launch (2026-12-18). The site ships no sample reviews.

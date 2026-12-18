@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -22,7 +22,6 @@ import {
   REVIEW_SERVICES,
   ratingWord,
   reviewCountryName,
-  summarizeRatings,
   validateReviewSubmission,
   type PublicReview,
   type ReviewField,
@@ -102,7 +101,6 @@ const ReviewCard: React.FC<{ review: PublicReview; index: number }> = ({ review,
           <strong>{review.displayName}</strong>
           <span>{reviewCountryName(review.countryCode)}</span>
         </div>
-        {review.sample && <span className="rv-sample-tag">Sample</span>}
       </header>
 
       <div className="rv-card-rating">
@@ -517,15 +515,6 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  // Design mockup (CONTENT §14.7): development builds only, and only while there are no real
-  // published reviews. `import.meta.env.DEV` is false in production, so the build drops this.
-  const [samples, setSamples] = useState<PublicReview[] | null>(null);
-  useEffect(() => {
-    if (import.meta.env.DEV) {
-      import('../data/reviewSamples').then((m) => setSamples(m.SAMPLE_REVIEWS)).catch(() => {});
-    }
-  }, []);
-
   const load = useCallback(async (nextPage: number) => {
     setLoading(true);
     setError(false);
@@ -546,21 +535,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
     if (view === 'list') load(1);
   }, [view, load]);
 
-  const usingSamples = Boolean(samples && samples.length && summary && summary.count === 0);
-
-  const sampleView = useMemo(() => {
-    if (!usingSamples || !samples) return null;
-    const filtered = samples.filter((r) => !ratingFilter || r.rating === ratingFilter);
-    const sorted = [...filtered].sort((a, b) =>
-      sort === 'highest' ? b.rating - a.rating || b.publishedAt.localeCompare(a.publishedAt)
-        : sort === 'lowest' ? a.rating - b.rating || b.publishedAt.localeCompare(a.publishedAt)
-          : b.publishedAt.localeCompare(a.publishedAt));
-    return { reviews: sorted, total: sorted.length, summary: summarizeRatings(samples.map((r) => r.rating)) };
-  }, [usingSamples, samples, ratingFilter, sort]);
-
-  const shownSummary = sampleView?.summary ?? summary ?? EMPTY_SUMMARY;
-  const shownReviews = sampleView?.reviews ?? reviews;
-  const shownTotal = sampleView?.total ?? total;
+  const shownSummary = summary ?? EMPTY_SUMMARY;
   const hasScore = shownSummary.count >= MIN_REVIEWS_FOR_SCORE;
 
   const goWrite = () => onNavigate?.('reviews', 'write');
@@ -636,15 +611,6 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
         </div>
       </section>
 
-      {import.meta.env.DEV && usingSamples && (
-        <div className="ngf-container-wide">
-          <div className="rv-sample-banner" role="note">
-            <AlertTriangle size={16} aria-hidden="true" />
-            <span><strong>Design mockup.</strong> The reviews marked SAMPLE are invented and appear only in local development. They are not in the production build. Delete <code>src/data/reviewSamples.ts</code> before launch.</span>
-          </div>
-        </div>
-      )}
-
       {/* 2. Body: sidebar + list */}
       <div className="ngf-container-wide rv-layout">
         <aside className="rv-sidebar">
@@ -655,7 +621,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
         <div className="rv-main">
           <div className="rv-toolbar">
             <div className="rv-toolbar-left">
-              <strong className="rv-toolbar-count">{shownTotal} {shownTotal === 1 ? 'review' : 'reviews'}</strong>
+              <strong className="rv-toolbar-count">{total} {total === 1 ? 'review' : 'reviews'}</strong>
               {ratingFilter && (
                 <span className="rv-chip">
                   {ratingFilter} {ratingFilter === 1 ? 'star' : 'stars'}
@@ -690,7 +656,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
             </div>
           )}
 
-          {!error && ready && shownReviews.length === 0 && !loading && (
+          {!error && ready && reviews.length === 0 && !loading && (
             ratingFilter ? (
               <div className="rv-state">
                 <p>No {ratingFilter}-star reviews yet.</p>
@@ -706,13 +672,13 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ view = 'list', onNavig
             )
           )}
 
-          {!error && shownReviews.length > 0 && (
+          {!error && reviews.length > 0 && (
             <div className="rv-list" aria-busy={loading}>
-              {shownReviews.map((r, i) => <ReviewCard key={r.id} review={r} index={i % PAGE_SIZE} />)}
+              {reviews.map((r, i) => <ReviewCard key={r.id} review={r} index={i % PAGE_SIZE} />)}
             </div>
           )}
 
-          {!error && !sampleView && reviews.length < total && (
+          {!error && reviews.length < total && (
             <div className="rv-more">
               <button type="button" className="ngf-btn-secondary" onClick={() => load(page + 1)} disabled={loading}>
                 {loading ? 'Loading…' : 'Show more reviews'}

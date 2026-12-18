@@ -622,14 +622,13 @@ export const QuoteRequestsView: React.FC = () => {
                   filteredQuotes.map(quote => (
                     <tr
                       key={quote.id}
-                      className={`quote-row-item ${quote.id === 'QR-2026-00124' ? 'flagship-row' : ''}`}
+                      className={`quote-row-item`}
                       onClick={() => handleSelectQuote(quote)}
                     >
                       {/* Quote ID */}
                       <td>
                         <div className="id-cell">
                           <strong className="quote-id-txt font-mono">{quote.id}</strong>
-                          {quote.id === 'QR-2026-00124' && <span className="flagship-pill">SAMPLE</span>}
                         </div>
                       </td>
 

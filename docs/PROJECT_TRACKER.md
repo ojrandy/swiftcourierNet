@@ -155,17 +155,16 @@ Anyone can submit a review on `#/reviews/write`; nothing is public until an admi
 - [x] R.4 Admin console: Reviews view (`ReviewsView.tsx/.css`), sidebar badge for pending reviews; publish, reject with reason, hide, verify, reply, delete.
 - [x] R.5 Design mockup: five invented sample reviews in `src/data/reviewSamples.ts`, loaded only in development and only while no real review is published; tagged SAMPLE. Verified absent from `dist/`.
 - [ ] R.6 Owner approval of the page design and CONTENT §14 copy (#62).
-- [ ] R.7 **Before launch: delete `src/data/reviewSamples.ts`** and the dev-only loader in `ReviewsPage.tsx` (search `reviewSamples`) (#62).
+- [x] R.7 Sample reviews and the dev-only mockup loader removed (2026-12-18).
 - [ ] R.8 Privacy policy: add review data (name, email, country, optional tracking ID; shown as first name + initial) to "What we collect", with lawyer review (#63, #11).
 
 ## Blocked / Needs owner
 
-- **Rebrand to Swift Courier Network (2026-12-18):** (a) confirm the `SC` ID prefix (derived from the name, not supplied); (b) supply this site's own Smartsupp key to turn live chat on; (c) create the new GitHub repo: `origin` still points at the previous site's repo; (d) set a new admin password and session secret; (e) create the info@swiftcouriernetwork.com mailbox.
+- **Rebrand to Swift Courier Network (2026-12-18):** (a) confirm the `SC` ID prefix (derived from the name, not supplied); (b) ~~Smartsupp key~~ supplied, live chat on; have the lawyer review whether chat cookies need a consent prompt; (c) ~~new GitHub repo~~ `origin` is `ojrandy/swiftcourierNet`, `main` pushed; (d) set a new admin password and session secret; (e) create the info@swiftcouriernetwork.com mailbox.
 Only open items are listed. Numbers are kept stable because code and docs refer to them.
 
 | # | Item | Needed for |
 |---|---|---|
-| W5 | **New GitHub repo URL.** `origin` in this clone still points at the previous site's repo; don't push until it's replaced (PROMPTS.md). | L.9 |
 | 2 | **Phone number(s) + WhatsApp number.** `PHONE` and `WHATSAPP` in `brand.ts` are empty, so the UI hides them. Never invent them (PROMPTS.md). | 1.1, 3.1, 3.10 |
 | 3 | **Head-office address** (and any regional offices). `HQ_ADDRESS` is empty and hidden. | 1.1, 3.10, 6.4 |
 | 4 | Confirm the global gateway list (CONTENT.md §9), live on Home, Locations and Contact from `src/data/gateways.ts`. Includes the Tokyo (NRT), Seoul (ICN), Chicago (ORD) and Miami (MIA) gateways and their lanes NRT–LAX, ICN–FRA, ORD–LHR, ORD–PVG, MIA–GRU. | 2.1 |
@@ -208,7 +207,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 57 | The Document Center preview closes on a backdrop click but not with Escape. The ETA engine gives an Express Tokyo → São Paulo shipment next-day delivery: confirm the transit rules. | 3.12 |
 | 59 | **Code clean-up after launch (owner to decide):** (a) the unused `ADMIN_PROXY_TARGET` proxy mode in `server/index.ts`, `server/db.ts` and `server/seo.ts` (DEPLOYMENT §4: leave it unset); (b) remove `/api/diag/storage` once persistence is confirmed on Hostinger; (c) `QuoteRequestsView.tsx` still gives quote ID `QR-2026-00124` a "SAMPLE" row style (styling only, no data). | 7, after launch |
 | 60 | **Logo source is a raster.** The artwork is transparent, but its tagline line is about 2 px tall at header size and the 16 px favicon is busy. A vector original would give a crisper favicon. | L.2 |
-| 62 | **Reviews (Phase R):** approve the page design and CONTENT §14 copy, then delete the sample reviews (`src/data/reviewSamples.ts`, R.7). They are invented, appear only in `npm run dev`, and are not in the production build, but must be removed before the site goes live. | R.6, R.7 |
+| 62 | **Reviews (Phase R):** approve the page design and CONTENT §14 copy. | R.6 |
 | 63 | **Privacy policy for reviews:** the form collects name, email, country and an optional tracking ID. Add this to the privacy policy (CONTENT §13, `legalDocs.ts`) as part of the lawyer review (#11). | R.8 |
 | 61 | **Locations map markers fail Lighthouse "target size"** at the world view: neighbouring gateway markers (e.g. London/Rotterdam/Frankfurt) overlap, so each visible tap area is under 24×24 px. The gateway cards below the map offer the same action. Fix needs a design choice (bigger initial zoom, clustering, or larger markers). | 5.8 |
 
@@ -219,7 +218,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 2026-11-03 | **Swift Courier Network launch (owner):** new name, legal name, domain, email, logo, `SC` prefix and admin address; tagline "Swift Courier Network" (site metadata, footer, admin); the Home headline stays "Fast • Safe • Reliable"; palette, fonts, layout, photos and features unchanged. |
 | 2026-11-03 | **Admin console is at `/admin/` (owner's choice):** `https://swiftcouriernetwork.com/admin/` on the same host and app. `isAdminPath()` matches the path exactly; `/admin` gets a 301; `#/admin` works only on localhost. The server serves `index.html` there with `X-Robots-Tag: noindex, nofollow`; robots.txt does **not** list the path. It is a commonly probed address, so it relies on a strong password and the login rate limit. |
 | 2026-11-03 | Unknown paths (incl. `/admins`, `/admin/x`, `/admin-x`) get status 404 and the "Page not found" page (CONTENT §1.1a). |
-| 2026-12-18 | **Live chat off** until this site has its own Smartsupp key (`SMARTSUPP_KEY` is empty). The privacy policy names Smartsupp only when a key is set. |
+| 2026-12-18 | **Live chat on** with the owner-supplied Smartsupp key (`SMARTSUPP_KEY` in `brand.ts`). The Privacy and Cookie policies name Smartsupp only when a key is set. Replaces the same-day "off until there is a key" decision. |
 | 2026-10-12 | Admin login shows the white logo (transparent PNG) on the dark photo above the card; Settings shows the admin console address read-only (owner). |
 | 2026-10-12 | Internal code names `--ngf-*`, `ngf-`, `ngf_*` and the cookie `ngf.sid` are **kept** (invisible to users; the cookie lives in `server/middleware/auth.ts`). |
 | 2026-10-11 | Production responses are compressed (`compression`); `/assets/*` is cached for a year (`immutable`), `index.html` is `no-cache`, other static files for 1 hour. `@types/qrcode` is a runtime dependency because Hostinger installs with `NODE_ENV=production`. |
@@ -247,6 +246,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 ## Change log
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-18 | **Pre-hosting clean-up** | Removed the sample reviews (R.7) and the SAMPLE quote styling; blanked fictional pre-filled values in both admin shipment forms; deleted the empty local database left from the previous site. Admin "Quick presets" test-data buttons kept (owner to decide). |
 | 2026-12-18 | **Rebrand to Swift Courier Network** | Logo (lower artwork of `images/logos.png`), icons, OG image, name, tagline, domain, email, `SC` IDs and references, default DB file and docs. Header/footer logo width limits raised for the wider logo. Colours, photos and features unchanged. Entries below this one are history carried over from the codebase this site was built from. |
 | 2026-12-13 | R.1–R.5 Customer reviews | New Reviews page, form, API, `reviews` table and admin Reviews view; header nav spacing tightened ≤1280 px for the eighth link. Build 0 TS errors, `npm test` 67/67. Production-mode run on a scratch DB: submit/validation/honeypot/rate limit, admin 401 without session, reject needs a reason, publish/hide/republish keeps first date, reply/remove, delete, filters, sort, pagination, no private fields in the public JSON; Messages, track, settings, `/admin/` unchanged. Headless Chrome 1440/768/375: list, form, errors, submit, filter, admin flow; no console errors or overflow. |
 | 2026-11-03 | Owner decisions | Legal name set. Tagline → "Swift Courier Network" (`TAGLINE`, OG/Twitter titles, JSON-LD, docs). Email confirmed by owner; `SC` prefix derived from the name, awaiting confirmation. Live chat off, then back on the same day with this site's own Smartsupp key; privacy policy names it (`legalDocs.ts`, CONTENT §13). |
@@ -254,6 +254,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 2026-10-13 | Live chat | Smartsupp widget (owner's key, `SMARTSUPP_KEY` in `brand.ts`) loaded by `src/services/liveChat.ts` after the page `load` event, on browser idle; never on `/admin/`. Privacy policy "Other services" names Smartsupp (CONTENT §13 + `legalDocs.ts`). No CSP is set, so nothing to allow-list. |
 | 2026-10-13 | Clean-up | Removed unused components (ShipmentDocuments, ShipmentPassport, ShipmentTimeline: nothing imported them) and 16 unused photos (all `contact-team-*`; the 640/2400 sizes of `ship-hero` and `quote-result-hero`, whose CSS uses 1024/1600); `siteImages.ts` and `optimize-images.mjs` (new `widths` option) match. |
 | 2026-10-13 | 5.8 Lighthouse pass | Lazy-loaded public pages (CSS kept in the main bundle in the original order via `src/pages/pageStyles.ts`, verified byte-identical); self-hosted fonts (`src/assets/fonts`, OFL) instead of Google Fonts; Unsplash heroes on Quote/Contact/Help/Legal self-hosted (`images/unsplash/SOURCES.md`); Home hero preloaded; 346×104 WebP header/footer logos; 30-day cache for `/brand` and `/images`; `laserSweep`/`laserPulse` animate `transform` instead of `left`; contrast (Accent 400 on Ink, slate-600 captions) and heading-order fixes on Home, footer, Quote, Contact, Help, About, Ship, Locations; Locations contact buttons' accessible name includes the visible text; privacy text no longer lists Google Fonts/Unsplash (CONTENT §13). Removed unused imports/handlers and `react-leaflet`. Build 0 TS errors, `npm test` 60/60. |
+| 2026-12-18 | Live chat | Added the owner's Smartsupp key to `brand.ts`; Cookie Policy now discloses Smartsupp's cookies (`legalDocs.ts`, CONTENT §13). |
 
 ### 2026-11-03 Swift Courier Network launch
 - **Logo:** built from the supplied transparent 2128×739 PNG. `loadTransparentLogo` now levels the alpha haze instead of keying a background; `GLOBE`, `PARCEL` and `MARK` re-measured; web logos added to the script (386×104). Checked on white and `#181818`.

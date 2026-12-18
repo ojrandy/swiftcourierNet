@@ -267,30 +267,6 @@
   outline-offset: 2px;
 }
 
-.rv-sample-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  margin-top: 1.5rem;
-  padding: 0.875rem 1rem;
-  border-radius: var(--ngf-radius-md);
-  background: var(--ngf-warning-50);
-  border: 1px dashed var(--ngf-warning-500);
-  color: var(--ngf-warning-700);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.rv-sample-banner svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.rv-sample-banner code {
-  font-family: var(--ngf-font-mono);
-  font-size: 0.8125rem;
-}
-
 /* ------------------------------------------------------------
    2. Layout: sidebar + list
    ------------------------------------------------------------ */
@@ -621,19 +597,6 @@
 .rv-card-author span {
   font-size: 0.8125rem;
   color: var(--ngf-primary-600);
-}
-
-.rv-sample-tag {
-  margin-left: auto;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--ngf-radius-sm);
-  border: 1px dashed var(--ngf-warning-500);
-  background: var(--ngf-warning-50);
-  color: var(--ngf-warning-700);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .rv-card-rating {
