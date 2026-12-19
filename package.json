@@ -11,7 +11,7 @@
     "dev:vite": "vite",
     "server": "tsx watch server/index.ts",
     "build": "tsc && vite build && tsc -p tsconfig.server.json",
-    "postinstall": "npm run build",
+    "postinstall": "node -e \"if(require('fs').existsSync('src'))require('child_process').execSync('npm run build',{stdio:'inherit'});else console.log('postinstall: no src/ here (cPanel nodevenv), skipping build: run npm run build in the app root')\"",
     "start": "node dist-server/server/index.js",
     "preview": "vite preview",
     "test": "node --import tsx --test scripts/*.test.ts"

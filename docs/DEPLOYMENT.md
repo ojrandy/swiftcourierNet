@@ -52,6 +52,22 @@ Hostinger's hPanel screens change from time to time. If a label below doesn't ma
 | Start command | `npm start` → `node dist-server/server/index.js` |
 | Port | Use the port the platform provides (`PORT` env var). The server reads `process.env.PORT` |
 
+## 3a. cPanel on GreenGeeks (the host in use)
+
+This replaces the Hostinger settings in §1–§3 and the "push redeploys" note in §8.
+
+| Setting | Value |
+|---|---|
+| Code | cPanel → Git Version Control → repository `/home/aurevant/repositories/swiftcourierNet` |
+| Node.js version | 22.24.0 |
+| Application mode | Production |
+| Application root | `repositories/swiftcourierNet` |
+| Application URL | `swiftcouriernetwork.com`, path empty |
+| Startup file | `app.cjs` |
+| Variables | `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `DB_PATH=/home/aurevant/swiftCourier-data/swiftcouriernetwork.db`, `UPLOADS_DIR=/home/aurevant/swiftCourier-data/uploads`. Don't set `PORT` |
+| Install + build | **Run NPM Install**, then in Terminal enter the app's virtual environment, run `npm run build`, then **Restart** |
+| Updates | Git Version Control → Manage → Pull or Deploy → Update from Remote → (Run NPM Install if dependencies changed) → `npm run build` → Restart |
+
 ## 4. Environment variables (set in hPanel, never commit)
 
 Create the persistent folder first, **outside** the app/deploy directory, e.g. `/home/<hostinger-user>/swiftcouriernetwork-data/`.
